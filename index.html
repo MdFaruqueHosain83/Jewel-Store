@@ -10,14 +10,14 @@
 .tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1;padding:12px;border:0;border-radius:10px;font-size:16px;background:#ddd}
 .tabs button.on{background:#0a7a42;color:#fff}
 .box{background:#fff;padding:14px;border-radius:12px}
-input,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
+input,select{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:10px;font-size:16px}
 .btn{width:100%;padding:13px;border:0;border-radius:10px;color:#fff;font-size:16px;background:#0a7a42;margin-top:6px}
-.btnRed{background:#d92d20}.btnWA{background:#25D366}
+.btnRed{background:#d92d20}
 .item{border-top:1px solid #eee;padding:10px 0}
 .row{display:flex;gap:6px}.row button{flex:1;padding:9px;border:0;border-radius:8px;color:#fff}
 small{color:#666}.flex{display:flex;gap:8px}.flex>*{flex:1}
 .searchItem{padding:12px;border:1px solid #ddd;border-radius:10px;margin:4px 0;background:#f9fff9}
-.sec{padding:12px;border-radius:12px;margin:10px 0}.green{background:#e8ffe8}.red{background:#ffe8e8}.yellow{background:#fff3cd}.blue{background:#eef2ff}
+.sec{padding:12px;border-radius:12px;margin:10px 0}.green{background:#e8ffe8}.red{background:#ffe8e8}.yellow{background:#fff3cd}
 .obtn{padding:10px;border:0;border-radius:8px;background:#25D366;color:#fff;font-size:15px;margin-top:6px;width:100%}
 .obtn2{background:#0a7a42}
 h3{margin:8px 0}
@@ -77,16 +77,7 @@ h3{margin:8px 0}
 </div>
 
 <div id="order" class="box" style="display:none">
-<h3>অর্ডার</h3>
 <input id="supMobile" placeholder="সাপ্লায়ার মোবাইল">
-<div class="sec blue">
-<input id="oName" placeholder="মালের নাম">
-<div class="flex"><input id="oQty" type="number" placeholder="কতটুকু">
-<select id="oUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select></div>
-<button class="btn" onclick="addOrderManual()">অর্ডার লিস্টে যোগ করুন</button>
-<div id="manualOrderList"></div>
-<button class="btn btnWA" onclick="sendManualOrder()">WhatsApp এ পাঠান</button>
-</div>
 <div class="sec green"><h3>✅ মাল আছে</h3><div id="haveList"></div></div>
 <div class="sec red"><h3>❌ মাল নেই</h3><div id="noneList"></div></div>
 <div class="sec yellow"><h3>⚠️ অর্ডার করতে হবে</h3><div id="orderList"></div></div>
@@ -96,8 +87,7 @@ h3{margin:8px 0}
 let products=JSON.parse(localStorage.getItem('j_products')||'[]');
 let sales=JSON.parse(localStorage.getItem('j_sales')||'[]');
 let bakis=JSON.parse(localStorage.getItem('j_bakis')||'[]');
-let orders=JSON.parse(localStorage.getItem('j_orders')||'[]');
-function save(){localStorage.setItem('j_products',JSON.stringify(products));localStorage.setItem('j_sales',JSON.stringify(sales));localStorage.setItem('j_bakis',JSON.stringify(bakis));localStorage.setItem('j_orders',JSON.stringify(orders));render();}
+function save(){localStorage.setItem('j_products',JSON.stringify(products));localStorage.setItem('j_sales',JSON.stringify(sales));localStorage.setItem('j_bakis',JSON.stringify(bakis));render();}
 function showTab(t){['mal','bikri','baki','order'].forEach(x=>document.getElementById(x).style.display=x==t?'block':'none');['t1','t2','t3','t4'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',['mal','bikri','baki','order'][i]==t));}
 function addProduct(){let n=pName.value.trim(),q=parseFloat(pQty.value),u=pUnit.value,b=parseFloat(pBuy.value),s=parseFloat(pSell.value);if(!n||!q||!b||!s)return alert('সব ঘর পূরণ করো');products.push({n,q,u,b,s});pName.value=pQty.value=pBuy.value=pSell.value='';save();}
 function doSearch(){let kw=searchProd.value.trim().toLowerCase();if(!kw){searchResults.innerHTML='';return;}let list=products.map((p,i)=>({...p,idx:i})).filter(p=>p.n.toLowerCase().includes(kw));if(!list.length){searchResults.innerHTML='';return;}searchResults.innerHTML=list.map(p=>`<div class="searchItem" onclick="selectProd(${p.idx})"><b>${p.n}</b><br><small>${p.q} ${p.u} আছে | ${p.s}৳/${p.u}</small></div>`).join('');}
@@ -109,11 +99,8 @@ function addBakiManual(){let nm=bName.value.trim(),amt=parseFloat(bAmount.value)
 function payBaki(i){let a=prompt('কত টাকা পেয়েছো?');if(!a)return;bakis[i].paid+=parseFloat(a);if(bakis[i].paid>=bakis[i].amount)bakis.splice(i,1);save();}
 function delBaki(i){if(confirm('মুছে দিবো?')){bakis.splice(i,1);save();}}
 function sendWA(i){let b=bakis[i];let msg=`আসসালামু আলাইকুম ${b.name}, জুয়েল স্টোর থেকে বলছি। আপনি ${b.item} নিয়েছিলেন। আপনার বাকি ${b.amount-b.paid}৳।`;window.open('https://wa.me/88'+b.mobile+'?text='+encodeURIComponent(msg));}
-function addOrderManual(){let n=oName.value.trim(),q=parseFloat(oQty.value),u=oUnit.value;if(!n||!q)return alert('মাল আর কতটুকু লিখো');orders.push({n,q,u});oName.value=oQty.value='';save();}
-function delOrder(i){orders.splice(i,1);save();}
-function sendManualOrder(){if(!orders.length)return alert('আগে অর্ডার যোগ করো');let mob=supMobile.value.trim();if(!mob)return alert('সাপ্লায়ার মোবাইল লিখো');let txt='জুয়েল স্টোর থেকে অর্ডার:\n'+orders.map(o=>`- ${o.n}: ${o.q} ${o.u}`).join('\n');window.open('https://wa.me/88'+mob+'?text='+encodeURIComponent(txt));}
-function orderOne(i){let p=products[i];let q=prompt(p.n+' কতটুকু অর্ডার দিবা?','10');if(!q)return;let mob=supMobile.value.trim();if(!mob)return alert('সাপ্লায়ার মোবাইল লিখো');let msg=`জুয়েল স্টোর থেকে অর্ডার: ${p.n} - ${q} ${p.u} লাগবে।`;window.open('https://wa.me/88'+mob+'?text='+encodeURIComponent(msg));}
+function orderOne(i){let p=products[i];let q=prompt(p.n+' কতটুকু অর্ডার দিবা?','10');if(!q)return;let u=prompt('কেজি না পিস?','কেজি')||p.u;let mob=supMobile.value.trim();if(!mob)return alert('সাপ্লায়ার মোবাইল লিখো');let msg=`জুয়েল স্টোর থেকে অর্ডার: ${p.n} - ${q} ${u} লাগবে।`;window.open('https://wa.me/88'+mob+'?text='+encodeURIComponent(msg));}
 function addStock(i){let p=products[i];let q=prompt(p.n+' কতটুকু আসছে?','10');if(!q)return;p.q+=parseFloat(q);save();}
-function render(){let stock=0,profit=0,cash=0,totalS=0;products.forEach(p=>stock+=p.q*p.b);sales.forEach(s=>{totalS+=s.total;profit+=s.profit;if(s.type=='cash')cash+=s.total;});let bakiTotal=bakis.reduce((a,b)=>a+(b.amount-b.paid),0);stockVal.innerText=stock+'৳';totalSale.innerText=totalS+'৳';cashSale.innerText=cash+'৳';totalBaki.innerText=bakiTotal+'৳';totalProfit.innerText=profit+'৳';lowStock.innerText=products.filter(p=>p.q<=5).length+'টি';pList.innerHTML=products.map((p,i)=>`<div class="item"><b>${p.n}</b> - ${p.q} ${p.u} | কেনা ${p.b}৳ | বিক্রি ${p.s}৳</div>`).join('');let old=sProduct.value;sProduct.innerHTML=products.map((p,i)=>`<option value="${i}">${p.n} - ${p.q} ${p.u}</option>`).join('');if(old!=='')sProduct.value=old;saleList.innerHTML=sales.slice().reverse().map(s=>`<div class="item">${s.n} - ${s.q} ${s.u} = ${s.total}৳ (${s.type=='cash'?'নগদ':'বাকি'})</div>`).join('');bakiList.innerHTML=bakis.map((b,i)=>`<div class="item"><b>${b.name}</b> - ${b.mobile}<br>${b.item} - বাকি: ${b.amount-b.paid}৳<div class="row" style="margin-top:6px"><button style="background:#25D366" onclick="sendWA(${i})">WhatsApp</button><button style="background:#2563eb" onclick="payBaki(${i})">টাকা পেয়েছি</button><button style="background:#d92d20" onclick="delBaki(${i})">মুছুন</button></div></div>`).join('');manualOrderList.innerHTML=orders.map((o,i)=>`<div class="item"><b>${o.n}</b> - ${o.q} ${o.u} <button style="background:#d92d20;color:#fff;border:0;padding:6px 10px;border-radius:6px;float:right" onclick="delOrder(${i})">মুছুন</button></div>`).join('');haveList.innerHTML=products.filter(p=>p.q>5).map(p=>`<div class="item"><b>${p.n}</b> - ${p.q} ${p.u}</div>`).join('');noneList.innerHTML=products.filter(p=>p.q==0).map(p=>{let idx=products.indexOf(p);return `<div class="item"><b>${p.n}</b> - শেষ<button class="obtn" onclick="orderOne(${idx})">অর্ডার করুন</button><button class="obtn obtn2" onclick="addStock(${idx})">স্টকে যোগ করুন</button></div>`}).join('');orderList.innerHTML=products.filter(p=>p.q>0&&p.q<=5).map(p=>{let idx=products.indexOf(p);return `<div class="item"><b>${p.n}</b> - ${p.q} ${p.u}<button class="obtn" onclick="orderOne(${idx})">অর্ডার করুন</button><button class="obtn obtn2" onclick="addStock(${idx})">স্টকে যোগ করুন</button></div>`}).join('');}
+function render(){let stock=0,profit=0,cash=0,totalS=0;products.forEach(p=>stock+=p.q*p.b);sales.forEach(s=>{totalS+=s.total;profit+=s.profit;if(s.type=='cash')cash+=s.total;});let bakiTotal=bakis.reduce((a,b)=>a+(b.amount-b.paid),0);stockVal.innerText=stock+'৳';totalSale.innerText=totalS+'৳';cashSale.innerText=cash+'৳';totalBaki.innerText=bakiTotal+'৳';totalProfit.innerText=profit+'৳';lowStock.innerText=products.filter(p=>p.q<=5).length+'টি';pList.innerHTML=products.map((p,i)=>`<div class="item"><b>${p.n}</b> - ${p.q} ${p.u} | কেনা ${p.b}৳ | বিক্রি ${p.s}৳</div>`).join('');let old=sProduct.value;sProduct.innerHTML=products.map((p,i)=>`<option value="${i}">${p.n} - ${p.q} ${p.u}</option>`).join('');if(old!=='')sProduct.value=old;saleList.innerHTML=sales.slice().reverse().map(s=>`<div class="item">${s.n} - ${s.q} ${s.u} = ${s.total}৳ (${s.type=='cash'?'নগদ':'বাকি'})</div>`).join('');bakiList.innerHTML=bakis.map((b,i)=>`<div class="item"><b>${b.name}</b> - ${b.mobile}<br>${b.item} - বাকি: ${b.amount-b.paid}৳<div class="row" style="margin-top:6px"><button style="background:#25D366" onclick="sendWA(${i})">WhatsApp</button><button style="background:#2563eb" onclick="payBaki(${i})">টাকা পেয়েছি</button><button style="background:#d92d20" onclick="delBaki(${i})">মুছুন</button></div></div>`).join('');haveList.innerHTML=products.filter(p=>p.q>5).map(p=>`<div class="item"><b>${p.n}</b> - ${p.q} ${p.u}</div>`).join('');noneList.innerHTML=products.filter(p=>p.q==0).map(p=>{let idx=products.indexOf(p);return `<div class="item"><b>${p.n}</b> - শেষ<button class="obtn" onclick="orderOne(${idx})">অর্ডার করুন</button><button class="obtn obtn2" onclick="addStock(${idx})">স্টকে যোগ করুন</button></div>`}).join('');orderList.innerHTML=products.filter(p=>p.q>0&&p.q<=5).map(p=>{let idx=products.indexOf(p);return `<div class="item"><b>${p.n}</b> - ${p.q} ${p.u}<button class="obtn" onclick="orderOne(${idx})">অর্ডার করুন</button><button class="obtn obtn2" onclick="addStock(${idx})">স্টকে যোগ করুন</button></div>`}).join('');}
 render();
 </script></body></html>

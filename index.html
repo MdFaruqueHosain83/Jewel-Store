@@ -32,14 +32,15 @@ h3{margin:8px 0}
 .sugBox div:active{background:#d4edda}
 .showAll{background:#ff9800;color:#fff;border:0;padding:8px 12px;border-radius:8px;margin-bottom:6px;width:100%}
 .finBox{background:#ffe8e8;padding:12px;border-radius:12px;margin-top:12px}
+.resetBox{background:#ffe8e8;padding:12px;border-radius:12px;margin-top:12px;text-align:center}
 </style></head><body>
 <div class="top"><b>🛒 জুয়েল স্টোর</b><br>📞 01960579713</div>
 <div class="grid">
-<div class="card"><b id="stockVal">0৳</b><br><small>মাল আছে</small></div>
-<div class="card"><b id="totalSale">0৳</b><br><small>মোট বিক্রি</small></div>
+<div class="card"><b id="stockVal">0৳</b><br><small>মাল আছে (স্টক)</small></div>
+<div class="card"><b id="totalSale">0৳</b><br><small>মোট বিক্রি (ইতিহাস)</small></div>
 <div class="card"><b id="cashSale">0৳</b><br><small>নগদ বিক্রি</small></div>
 <div class="card"><b id="totalBaki">0৳</b><br><small>মোট বাকি</small></div>
-<div class="card"><b id="totalProfit">0৳</b><br><small>মোট লাভ</small></div>
+<div class="card"><b id="totalProfit">0৳</b><br><small>মোট লাভ (ইতিহাস)</small></div>
 <div class="card"><b id="lowStock">0টি</b><br><small>অর্ডার লাগবে</small></div>
 </div>
 <div class="tabs">
@@ -66,6 +67,12 @@ h3{margin:8px 0}
 <h3>❌ শেষ হয়ে গেছে <span id="finCount"></span></h3>
 <button class="btn" style="background:#666" onclick="toggleFin()">শেষ হওয়া মাল দেখুন / লুকান</button>
 <div id="finList" style="display:none"></div>
+</div>
+<div class="resetBox">
+<h3>⚠️ সব হিসাব মুছে ফেলতে চাইলে</h3>
+<p><small>মাল + বিক্রি + বাকি + লাভ - সব ০ হয়ে যাবে।<br>মাল মুছলে শুধু মাল মুছবে, বিক্রির হিসাব মুছবে না।</small></p>
+<button class="btn btnRed" onclick="resetAll()">🗑️ সব মুছে ফেলুন - সব ০ করুন</button>
+<button class="btn" style="background:#ff9800" onclick="resetSaleOnly()">শুধু বিক্রি / লাভের হিসাব মুছুন</button>
 </div>
 </div>
 
@@ -143,6 +150,8 @@ let orderIdx=-1;
 function save(){localStorage.setItem('j_products',JSON.stringify(products));localStorage.setItem('j_sales',JSON.stringify(sales));localStorage.setItem('j_bakis',JSON.stringify(bakis));render();}
 function showTab(t){['mal','bikri','baki','cust','order'].forEach(x=>document.getElementById(x).style.display=x==t?'block':'none');['t1','t2','t3','t4','t5'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',['mal','bikri','baki','cust','order'][i]==t));}
 function toggleFin(){let f=document.getElementById('finList');f.style.display=f.style.display=='none'?'block':'none';}
+function resetAll(){if(!confirm('সত্যি সব মুছে ফেলবো? মাল + বিক্রি + বাকি + লাভ সব ০ হয়ে যাবে। ফেরত পাওয়া যাবে না!'))return;products=[];sales=[];bakis=[];localStorage.removeItem('j_products');localStorage.removeItem('j_sales');localStorage.removeItem('j_bakis');save();alert('সব মুছে গেছে! এখন উপরে সব ০ দেখাবে।');}
+function resetSaleOnly(){if(!confirm('শুধু বিক্রি আর লাভের হিসাব মুছবো? মাল আর বাকি থাকবে।'))return;sales=[];localStorage.setItem('j_sales',JSON.stringify(sales));save();alert('বিক্রি / লাভের হিসাব মুছে গেছে!');}
 function addProduct(){let n=pName.value.trim(),q=parseFloat(pQty.value),u=pUnit.value,b=parseFloat(pBuy.value),s=parseFloat(pSell.value);if(!n||!q||!b||!s)return alert('সব ঘর পূরণ করো');let ex=products.find(p=>p.n==n);if(ex){ex.q+=q;ex.b=b;ex.s=s;}else{products.push({n,q,u,b,s});}pName.value=pQty.value=pBuy.value=pSell.value='';document.getElementById('sug1').style.display='none';save();}
 function delProduct(i){if(!confirm(products[i].n+' মুছে দিবো?'))return;products.splice(i,1);save();}
 function restockProduct(i){let q=prompt(products[i].n+' কতটুকু আসছে?','10');if(!q)return;products[i].q+=parseFloat(q);save();}

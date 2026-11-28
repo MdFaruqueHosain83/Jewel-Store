@@ -18,6 +18,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-r
 small{color:#666}.flex{display:flex;gap:8px}.flex>*{flex:1}
 .searchItem{padding:12px;border:1px solid #ddd;border-radius:10px;margin:4px 0;background:#f9fff9;cursor:pointer}
 .searchItem.on{background:#0a7a42;color:#fff}.searchItem.on small{color:#fff}
+.sec{padding:12px;border-radius:12px;margin:10px 0}.green{background:#e8ffe8}.red{background:#ffe8e8}.yellow{background:#fff3cd}
 </style></head><body>
 <div class="top"><b>🛒 জুয়েল স্টোর</b><br>📞 01960579713</div>
 <div class="grid">
@@ -75,7 +76,12 @@ small{color:#666}.flex{display:flex;gap:8px}.flex>*{flex:1}
 <div id="bakiList"></div>
 </div>
 
-<div id="order" class="box" style="display:none"><h3>অর্ডার লাগবে</h3><div id="orderList"></div></div>
+<div id="order" class="box" style="display:none">
+<h3>অর্ডার - ৩টা হিসাব</h3>
+<div class="sec green"><h3>✅ ১. কি কি মাল আছে</h3><div id="haveList"></div></div>
+<div class="sec red"><h3>❌ ২. কি কি মাল নেই (শেষ)</h3><div id="noneList"></div></div>
+<div class="sec yellow"><h3>⚠️ ৩. কি কি মাল অর্ডার করতে হবে</h3><div id="orderList"></div></div>
+</div>
 
 <script>
 let products=JSON.parse(localStorage.getItem('j_products')||'[]');
@@ -93,6 +99,6 @@ function addBakiManual(){let nm=bName.value.trim(),amt=parseFloat(bAmount.value)
 function payBaki(i){let a=prompt('কত টাকা পেয়েছো?');if(!a)return;bakis[i].paid+=parseFloat(a);if(bakis[i].paid>=bakis[i].amount)bakis.splice(i,1);save();}
 function delBaki(i){if(confirm('মুছে দিবো?')){bakis.splice(i,1);save();}}
 function sendWA(i){let b=bakis[i];let msg=`আসসালামু আলাইকুম ${b.name}, জুয়েল স্টোর থেকে বলছি। আপনি ${b.item} নিয়েছিলেন। আপনার বাকি ${b.amount-b.paid}৳। দয়া করে পরিশোধ করবেন।`;window.open('https://wa.me/88'+b.mobile+'?text='+encodeURIComponent(msg));}
-function render(){let stock=0,profit=0,cash=0,totalS=0;products.forEach(p=>stock+=p.q*p.b);sales.forEach(s=>{totalS+=s.total;profit+=s.profit;if(s.type=='cash')cash+=s.total;});let bakiTotal=bakis.reduce((a,b)=>a+(b.amount-b.paid),0);stockVal.innerText=stock+'৳';totalSale.innerText=totalS+'৳';cashSale.innerText=cash+'৳';totalBaki.innerText=bakiTotal+'৳';totalProfit.innerText=profit+'৳';lowStock.innerText=products.filter(p=>p.q<=5).length+'টি';pList.innerHTML=products.map((p,i)=>`<div class="item"><b>${p.n}</b><br><small>আছে: ${p.q} ${p.u} | কেনা: ${p.b}৳/${p.u} | বিক্রি: ${p.s}৳/${p.u}</small></div>`).join('')||'কোনো মাল নাই';let old=sProduct.value;sProduct.innerHTML=products.map((p,i)=>`<option value="${i}">${p.n} - ${p.q} ${p.u} আছে - ${p.s}৳/${p.u}</option>`).join('');if(old!=='')sProduct.value=old;saleList.innerHTML=sales.slice().reverse().map(s=>`<div class="item">${s.n} - ${s.q} ${s.u} x ${s.price||''}৳ = ${s.total}৳ (${s.type=='cash'?'নগদ':'বাকি'}) - ${s.date}</div>`).join('');bakiList.innerHTML=bakis.map((b,i)=>`<div class="item"><b>${b.name}</b> - ${b.mobile}<br>${b.item} - বাকি: ${b.amount-b.paid}৳ (মোট ${b.amount}৳, দিয়েছে ${b.paid}৳) - ${b.date}<div class="row" style="margin-top:6px"><button style="background:#25D366" onclick="sendWA(${i})">WhatsApp</button><button style="background:#2563eb" onclick="payBaki(${i})">টাকা পেয়েছি</button><button style="background:#d92d20" onclick="delBaki(${i})">মুছুন</button></div></div>`).join('')||'কোনো বাকি নাই';orderList.innerHTML=products.filter(p=>p.q<=5).map(p=>`<div class="item"><b>${p.n}</b> - মাত্র ${p.q} ${p.u} আছে! অর্ডার দাও।</div>`).join('')||'সব মাল যথেষ্ট আছে';}
+function render(){let stock=0,profit=0,cash=0,totalS=0;products.forEach(p=>stock+=p.q*p.b);sales.forEach(s=>{totalS+=s.total;profit+=s.profit;if(s.type=='cash')cash+=s.total;});let bakiTotal=bakis.reduce((a,b)=>a+(b.amount-b.paid),0);stockVal.innerText=stock+'৳';totalSale.innerText=totalS+'৳';cashSale.innerText=cash+'৳';totalBaki.innerText=bakiTotal+'৳';totalProfit.innerText=profit+'৳';lowStock.innerText=products.filter(p=>p.q<=5).length+'টি';pList.innerHTML=products.map((p,i)=>`<div class="item"><b>${p.n}</b><br><small>আছে: ${p.q} ${p.u} | কেনা: ${p.b}৳/${p.u} | বিক্রি: ${p.s}৳/${p.u}</small></div>`).join('')||'কোনো মাল নাই';let old=sProduct.value;sProduct.innerHTML=products.map((p,i)=>`<option value="${i}">${p.n} - ${p.q} ${p.u} আছে - ${p.s}৳/${p.u}</option>`).join('');if(old!=='')sProduct.value=old;saleList.innerHTML=sales.slice().reverse().map(s=>`<div class="item">${s.n} - ${s.q} ${s.u} x ${s.price||''}৳ = ${s.total}৳ (${s.type=='cash'?'নগদ':'বাকি'}) - ${s.date}</div>`).join('');bakiList.innerHTML=bakis.map((b,i)=>`<div class="item"><b>${b.name}</b> - ${b.mobile}<br>${b.item} - বাকি: ${b.amount-b.paid}৳ (মোট ${b.amount}৳, দিয়েছে ${b.paid}৳) - ${b.date}<div class="row" style="margin-top:6px"><button style="background:#25D366" onclick="sendWA(${i})">WhatsApp</button><button style="background:#2563eb" onclick="payBaki(${i})">টাকা পেয়েছি</button><button style="background:#d92d20" onclick="delBaki(${i})">মুছুন</button></div></div>`).join('')||'কোনো বাকি নাই';haveList.innerHTML=products.filter(p=>p.q>5).map(p=>`<div class="item"><b>${p.n}</b> - ${p.q} ${p.u} আছে ✅</div>`).join('')||'কোনো মাল পর্যাপ্ত নাই';noneList.innerHTML=products.filter(p=>p.q==0).map(p=>`<div class="item"><b>${p.n}</b> - শেষ ❌ - এখনই আনতে হবে</div>`).join('')||'সব মালই কিছু না কিছু আছে';orderList.innerHTML=products.filter(p=>p.q>0&&p.q<=5).map(p=>`<div class="item"><b>${p.n}</b> - মাত্র ${p.q} ${p.u} আছে! ⚠️ অর্ডার দাও</div>`).join('')||'অর্ডার করার মতো মাল নাই';}
 render();
 </script></body></html>

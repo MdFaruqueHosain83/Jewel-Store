@@ -27,6 +27,8 @@ h3{margin:8px 0}
 .three div{padding:10px;border-radius:10px}
 .t1{background:#ffe8e8}.t2{background:#e8ffe8}.t3{background:#fff3cd}
 .addBox{background:#fff3cd;padding:12px;border-radius:12px;margin-bottom:10px}
+.sug{position:relative}.sugBox{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid #ddd;border-radius:10px;z-index:99;max-height:200px;overflow:auto}
+.sugBox div{padding:10px;border-bottom:1px solid #eee}
 </style></head><body>
 <div class="top"><b>🛒 জুয়েল স্টোর</b><br>📞 01960579713</div>
 <div class="grid">
@@ -47,7 +49,7 @@ h3{margin:8px 0}
 
 <div id="mal" class="box">
 <h3>নতুন মাল</h3>
-<input id="pName" placeholder="মালের নাম">
+<div class="sug"><input id="pName" placeholder="মালের নাম লিখুন - চা / সিগারেট / সাবান" oninput="showSug(this,'sug1')" autocomplete="off"><div id="sug1" class="sugBox" style="display:none"></div></div>
 <div class="flex"><input id="pQty" type="number" placeholder="পরিমাণ">
 <select id="pUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select></div>
 <input id="pBuy" type="number" placeholder="কেনা দাম">
@@ -79,10 +81,9 @@ h3{margin:8px 0}
 <input id="bName" placeholder="নাম">
 <input id="bMobile" placeholder="মোবাইল">
 <input id="bAmount" type="number" placeholder="কত টাকা বাকি">
-<div class="flex"><input id="bItem" placeholder="কি নিলো"><input id="bQty" type="number" placeholder="কতটুকু"><select id="bUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select></div>
+<div class="flex"><div class="sug" style="flex:2"><input id="bItem" placeholder="কি নিলো - লিখলেই আসবে" oninput="showSug(this,'sug2')" autocomplete="off"><div id="sug2" class="sugBox" style="display:none"></div></div><input id="bQty" type="number" placeholder="কতটুকু"><select id="bUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select></div>
 <button class="btn btnRed" onclick="addBakiManual()">বাকি যোগ করুন</button>
 </div>
-<p><small>এখানে যোগ করলেও কাস্টমার লিস্টে চলে যাবে।</small></p>
 </div>
 
 <div id="cust" class="box" style="display:none">
@@ -92,7 +93,7 @@ h3{margin:8px 0}
 <input id="cName" placeholder="কাস্টমারের নাম">
 <input id="cMobile" placeholder="মোবাইল">
 <input id="cAmount" type="number" placeholder="কত টাকা বাকি">
-<div class="flex"><input id="cItem" placeholder="কি নিলো"><input id="cQty" type="number" placeholder="কতটুকু"><select id="cUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select></div>
+<div class="flex"><div class="sug" style="flex:2"><input id="cItem" placeholder="কি নিলো - লিখলেই আসবে" oninput="showSug(this,'sug3')" autocomplete="off"><div id="sug3" class="sugBox" style="display:none"></div></div><input id="cQty" type="number" placeholder="কতটুকু"><select id="cUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select></div>
 <button class="btn btnRed" onclick="addBakiFromCust()">বাকি যোগ করুন</button>
 </div>
 <input id="searchBaki" placeholder="কাস্টমার খুঁজুন - নাম লিখুন" oninput="render()">
@@ -114,6 +115,10 @@ h3{margin:8px 0}
 </div>
 
 <script>
+let ALL_ITEMS=["চাউল","মিনিকেট চাউল","নাজিরশাইল চাউল","পাইজাম চাউল","বাসমতি চাউল","ডাল","মসুর ডাল","মুগ ডাল","ছোলা","আটা","ময়দা","সুজি","চিনি","লবণ","গুড়","সয়াবিন তেল","সরিষার তেল","সূর্যমুখী তেল","ঘি","চা পাতা","চা","কফি","দুধ","গুঁড়া দুধ","কনডেন্সড মিল্ক","ডিম","আলু","পেঁয়াজ","রসুন","আদা","মরিচ","হলুদ","জিরা","ধনিয়া","এলাচ","দারচিনি","লবঙ্গ","তেজপাতা","পান","সুপারি","জর্দা","সাদা পান","মিষ্টি পান","সিগারেট বেনসন","সিগারেট গোল্ড লিফ","সিগারেট স্টার","সিগারেট ডার্বি","সিগারেট নেভি","সিগারেট হলিউড","সিগারেট শেখ","সিগারেট পাইলট","সিগারেট মার্লবোরো","সিগারেট ক্যাপস্টান","বিড়ি","ম্যাচ","লাইটার","সাবান লাক্স","সাবান লাইফবয়","সাবান ডেটল","সাবান হুইল","সাবান কেয়া","সাবান মেরিল","সাবান ডাভ","সাবান স্যান্ডেলিনা","সাবান তিব্বত","কাপড় কাচা সাবান","ডিটারজেন্ট পাউডার","হুইল পাউডার","সার্ফ এক্সেল","ভিম বার","ভিম লিকুইড","হারপিক","ফিনাইল","ব্লিচিং পাউডার","শ্যাম্পু","কন্ডিশনার","তেল নারিকেল তেল","তেল সরিষার তেল","তেল সয়াবিন তেল","তেল অলিভ অয়েল","তেল সানসিল্ক তেল","তেল প্যারাসুট তেল","পারফিউম","বডি স্প্রে","আতর","পাউডার","ট্যালকম পাউডার","ফেস পাউডার","পন্ডস পাউডার","টয়লেট পেপার","টিস্যু পেপার","ন্যাপকিন","ডায়াপার","স্যানিটারি প্যাড","টুথপেস্ট","টুথব্রাশ","মাজন","ফেসওয়াশ","ক্রিম","লোশন","ভ্যাসলিন","গ্লিসারিন","বিস্কুট","চানাচুর","চিপস","চকলেট","লজেন্স","আইসক্রিম","কেক","পাউরুটি","বনরুটি","নুডলস","ম্যাগি নুডলস","সেমাই","পাস্তা","সস","আচার","জ্যাম","জেলি","মধু","খেজুর","বাদাম","কিসমিস","সরবত","জুস","কোকাকোলা","স্প্রাইট","ফান্টা","পানি","মিনারেল ওয়াটার","এনার্জি ড্রিংক","স্যালাইন","ঔষধ প্যারাসিটামল","ঔষধ নাপা","গ্যাসের ঔষধ","ব্যান্ডেজ","তুলা","খাতা","কলম","পেন্সিল","রাবার","স্কেল","ব্যাটারি","বাল্ব","মোমবাতি","কেরোসিন","গ্যাস লাইটার","দিয়াশলাই","আগরবাতি","মশার কয়েল","মশার স্প্রে","ইঁদুর মারা ঔষধ","সিগারেট ফিল্টার","তামাক","গুল","খইনি","চুন","সিমেন্ট","বালি","ইট","তার","প্লাস্টিক বালতি","ঝাড়ু","বেলচা","দড়ি","পলিথিন","ক্যারি ব্যাগ","মশলা প্যাকেট","বিরিয়ানি মশলা","মাংসের মশলা","মাছের মশলা","ডালের মশলা","ফুচকা","ঝালমুড়ি","মুড়ি","চিড়া","খই","গুড়ের জিলাপি","মিষ্টি","দই","পনির","মাখন","চিজ","আইসক্রিম কোন","কফি পাউডার","হরলিক্স","কমপ্লান","ওভালটিন","চকলেট পাউডার"];
+function showSug(inp,boxId){let v=inp.value.trim();let box=document.getElementById(boxId);if(!v){box.style.display='none';return;}let list=ALL_ITEMS.filter(x=>x.includes(v));if(!list.length){box.style.display='none';return;}box.style.display='block';box.innerHTML=list.slice(0,10).map(x=>`<div onclick="pickSug('${boxId}','${inp.id}','${x}')">${x}</div>`).join('');}
+function pickSug(boxId,inpId,val){document.getElementById(inpId).value=val;document.getElementById(boxId).style.display='none';}
+document.addEventListener('click',e=>{if(!e.target.closest('.sug')){document.querySelectorAll('.sugBox').forEach(b=>b.style.display='none');}});
 let products=JSON.parse(localStorage.getItem('j_products')||'[]');
 let sales=JSON.parse(localStorage.getItem('j_sales')||'[]');
 let bakis=JSON.parse(localStorage.getItem('j_bakis')||'[]');
@@ -126,8 +131,8 @@ function selectProd(i){sProduct.value=i;searchProd.value=products[i].n;searchRes
 function syncSearchFromSelect(){if(sProduct.value!==''){selectProd(parseInt(sProduct.value));}}
 function calcTotal(){let q=parseFloat(sQty.value)||0,pr=parseFloat(sPrice.value)||0;totalShow.innerHTML=`<b>মোট: ${q*pr}৳</b>`;}
 function doSale(){let idx=sProduct.value;if(idx==='')return alert('আগে মাল বাছুন');let p=products[idx],q=parseFloat(sQty.value),u=sUnit.value,pr=parseFloat(sPrice.value);if(!q)return alert('কতটুকু লিখো');if(!pr)return alert('দাম লিখো');if(q>p.q)return alert('এত মাল নাই! আছে '+p.q+' '+p.u);let total=q*pr, profit=q*(pr-p.b);p.q-=q;sales.push({n:p.n,q,u,total,profit,price:pr,type:sType.value,date:new Date().toLocaleDateString('bn-BD')});if(sType.value=='baki'){let nm=sName.value.trim()||'নাম নাই';bakis.push({name:nm,mobile:sMobile.value,item:p.n+' '+q+' '+u,amount:total,paid:0,date:new Date().toLocaleDateString('bn-BD')});}sQty.value=sName.value=sMobile.value=searchProd.value=sPrice.value='';selectedInfo.style.display='none';searchResults.innerHTML='';totalShow.innerHTML='<b>মোট: 0৳</b>';save();alert('বিক্রি হয়ে গেছে! '+total+'৳');}
-function addBakiManual(){let nm=bName.value.trim(),amt=parseFloat(bAmount.value);if(!nm||!amt)return alert('নাম আর টাকা লিখো');let item=bItem.value? bItem.value+' '+(bQty.value||'')+' '+(bQty.value?bUnit.value:'') : 'বাকি';bakis.push({name:nm,mobile:bMobile.value,item:item,amount:amt,paid:0,date:new Date().toLocaleDateString('bn-BD')});bName.value=bMobile.value=bAmount.value=bItem.value=bQty.value='';save();alert('বাকি খাতা থেকে যোগ হয়ে গেছে! কাস্টমার লিস্টে দেখো');}
-function addBakiFromCust(){let nm=cName.value.trim(),amt=parseFloat(cAmount.value);if(!nm||!amt)return alert('নাম আর টাকা লিখো');let item=cItem.value? cItem.value+' '+(cQty.value||'')+' '+(cQty.value?cUnit.value:'') : 'বাকি';bakis.push({name:nm,mobile:cMobile.value,item:item,amount:amt,paid:0,date:new Date().toLocaleDateString('bn-BD')});cName.value=cMobile.value=cAmount.value=cItem.value=cQty.value='';save();alert(nm+' এর বাকি কাস্টমার লিস্ট থেকে যোগ হয়ে গেছে!');}
+function addBakiManual(){let nm=bName.value.trim(),amt=parseFloat(bAmount.value);if(!nm||!amt)return alert('নাম আর টাকা লিখো');let item=bItem.value? bItem.value+' '+(bQty.value||'')+' '+(bQty.value?bUnit.value:'') : 'বাকি';bakis.push({name:nm,mobile:bMobile.value,item:item,amount:amt,paid:0,date:new Date().toLocaleDateString('bn-BD')});bName.value=bMobile.value=bAmount.value=bItem.value=bQty.value='';save();alert('বাকি খাতা থেকে যোগ হয়ে গেছে!');}
+function addBakiFromCust(){let nm=cName.value.trim(),amt=parseFloat(cAmount.value);if(!nm||!amt)return alert('নাম আর টাকা লিখো');let item=cItem.value? cItem.value+' '+(cQty.value||'')+' '+(cQty.value?cUnit.value:'') : 'বাকি';bakis.push({name:nm,mobile:cMobile.value,item:item,amount:amt,paid:0,date:new Date().toLocaleDateString('bn-BD')});cName.value=cMobile.value=cAmount.value=cItem.value=cQty.value='';save();alert(nm+' এর বাকি যোগ হয়ে গেছে!');}
 function addMoreBaki(name,mobile){let amt=prompt(name+' আর কত টাকা বাকি করলো?');if(!amt)return;let item=prompt('কি নিলো?','');bakis.push({name:name,mobile:mobile,item:item||'বাকি',amount:parseFloat(amt),paid:0,date:new Date().toLocaleDateString('bn-BD')});save();alert(name+' এর আরো '+amt+'৳ বাকি যোগ হলো');}
 function getCustomers(){let map={};bakis.forEach((b,i)=>{let key=b.name+'|'+b.mobile;if(!map[key])map[key]={name:b.name,mobile:b.mobile,total:0,paid:0,items:[],idxs:[]};map[key].total+=b.amount;map[key].paid+=b.paid;map[key].items.push(b.item+' - '+b.amount+'৳');map[key].idxs.push(i);});return Object.values(map);}
 function payBakiCustomer(name,mobile){let list=getCustomers();let c=list.find(x=>x.name==name&&x.mobile==mobile);if(!c)return;let due=c.total-c.paid;let a=prompt(name+' এর অবশিষ্ট মোট বাকি '+due+'৳। কত টাকা জমা দিলো?',''+due);if(!a)return;a=parseFloat(a);let left=a;for(let idx of c.idxs){let b=bakis[idx];let need=b.amount-b.paid;if(left<=0)break;let pay=Math.min(need,left);b.paid+=pay;left-=pay;}bakis=bakis.filter(b=>b.paid<b.amount);save();let cust=getCustomers().find(x=>x.name==name&&x.mobile==mobile);let remaining=cust? cust.total-cust.paid : 0;let totalPaid=cust? cust.paid : c.total;if(remaining==0){if(confirm(name+' জমা দিলো '+a+'৳। অবশিষ্ট মোট বাকি 0৳ - সব শোধ! কাস্টমারকে নোটিফিকেশন পাঠাবো?')){let msg=`আসসালামু আলাইকুম ${name}, জুয়েল স্টোর থেকে বলছি। আপনি আজ ${a}৳ জমা দিয়েছেন। ধন্যবাদ! আপনার মোট বাকি ছিল ${c.total}৳, জমা ${totalPaid}৳, অবশিষ্ট মোট বাকি 0৳। আপনার আর কোনো বাকি নেই।`;window.open('https://wa.me/88'+mobile+'?text='+encodeURIComponent(msg));}}else{if(confirm(name+' জমা দিলো '+a+'৳। অবশিষ্ট মোট বাকি '+remaining+'৳। কাস্টমারকে নোটিফিকেশন পাঠাবো?')){let msg=`আসসালামু আলাইকুম ${name}, জুয়েল স্টোর থেকে বলছি। আপনি আজ ${a}৳ জমা দিয়েছেন। ধন্যবাদ! মোট বাকি: ${c.total}৳, জমা: ${totalPaid}৳, অবশিষ্ট মোট বাকি: ${remaining}৳।`;window.open('https://wa.me/88'+mobile+'?text='+encodeURIComponent(msg));}}}

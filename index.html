@@ -98,6 +98,8 @@ function askPin(){
   let pin = prompt('দোকানদারের PIN দিন:');
   if(pin==='1234'){
     document.getElementById('lockScreen').style.display='none';
+    document.getElementById('custBtn').style.display='none';
+document.getElementById('custBoxV2').style.display='none';
     alert('স্বাগতম মালিক! সব হিসাব খুলে গেছে');
   } else {
     alert('ভুল PIN! তুমি দোকানদার না। কাস্টমার হিসাবে ঢুকো');

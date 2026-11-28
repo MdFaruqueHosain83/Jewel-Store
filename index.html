@@ -59,7 +59,7 @@ render();
 <div id="custBtn" style="position:fixed;bottom:15px;right:15px;z-index:9999"><button onclick="openCustV2()" style="background:#25D366;color:#fff;border:0;padding:14px 18px;border-radius:50px;font-weight:700;font-size:16px">🛒 কাস্টমার অর্ডার</button></div>
 <div id="custBoxV2" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#f1f5f9;z-index:10000;overflow:auto;padding:12px">
 <h2>🛒 Jewel Store - কাস্টমার অর্ডার</h2>
-<div style="background:#fff;padding:12px;border-radius:10px;margin-bottom:10px"><h3>💰 আমার বাকি দেখুন <small>(শুধু নিজেরটা)</small></h3><input id="myName" placeholder="আপনার নাম - যেমন রহিম" style="width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc"><input id="myPhone" placeholder="মোবাইল - 01XXXXXXXXX" style="width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc"><button onclick="showMyDue()" style="width:100%;background:#2563eb;color:#fff;padding:10px;border:0;border-radius:8px">আমার বাকি দেখুন</button><div id="myDueBox" style="margin-top:8px;font-weight:700"></div></div>
+<div style="background:#fff;padding:12px;border-radius:10px;margin-bottom:10px"><h3>💰 আমার বাকি দেখুন <small></small></h3><input id="myName" placeholder="আপনার নাম - যেমন রহিম" style="width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc"><input id="myPhone" placeholder="মোবাইল - 01XXXXXXXXX" style="width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc"><button onclick="showMyDue()" style="width:100%;background:#2563eb;color:#fff;padding:10px;border:0;border-radius:8px">আমার বাকি দেখুন</button><div id="myDueBox" style="margin-top:8px;font-weight:700"></div></div>
 <div style="background:#fff;padding:12px;border-radius:10px"><h3>🛒 অর্ডার করুন</h3><label>🔍 মাল খুঁজুন / সিলেক্ট করুন</label><input id="custSearchV2" list="custDatalist" placeholder="লিখুন - চাল, বিস্কুট, গ্যাস সিলিন্ডার, পেঁয়াজ..." style="width:100%;padding:11px;border-radius:8px;border:1px solid #ccc"><datalist id="custDatalist"></datalist><div style="display:flex;gap:6px;margin-top:8px"><input id="custQty" type="number" value="1" min="0.1" step="0.1" style="flex:1;padding:11px;border-radius:8px;border:1px solid #ccc"><select id="custUnit" style="flex:1;padding:11px;border-radius:8px;border:1px solid #ccc"><option value="কেজি">কেজি</option><option value="গ্রাম">গ্রাম</option><option value="পিস">পিস</option><option value="ডজন">ডজন</option><option value="প্যাকেট">প্যাকেট</option><option value="বোতল">বোতল</option><option value="সিলিন্ডার">সিলিন্ডার</option><option value="লিটার">লিটার</option><option value="বস্তা">বস্তা</option></select></div><button onclick="addCustItemV2()" style="width:100%;background:#16a34a;color:#fff;padding:12px;border:0;border-radius:8px;margin-top:8px;font-weight:700">+ লিস্টে যোগ করুন</button><div id="custOrderListV2" style="margin-top:10px"></div><hr><input id="custNameV2" placeholder="আপনার নাম" style="width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc"><input id="custPhoneV2" placeholder="মোবাইল 01XXXXXXXXX" style="width:100%;padding:10px;margin:4px 0;border-radius:8px;border:1px solid #ccc"><button onclick="sendCustV2()" style="width:100%;background:#25D366;color:#fff;padding:14px;border:0;border-radius:10px;font-weight:700">📲 সব একসাথে WhatsApp এ পাঠান</button><button onclick="document.getElementById('custBoxV2').style.display='none'" style="width:100%;background:#666;color:#fff;padding:10px;border:0;border-radius:10px;margin-top:8px">✖️ বন্ধ করুন</button></div>
 </div>
 <script>
@@ -108,4 +108,43 @@ document.getElementById('custBoxV2').style.display='none';
 }
 </script>
 <!-- তালা - END -->
+  <script>
+// কাস্টমারের ২টা ট্যাব
+window.addEventListener('load', function(){
+  let panel = document.getElementById('custPanel');
+  if(!panel) return;
+  let heads = panel.querySelectorAll('h3');
+  if(heads.length < 2) return;
+
+  // ২টা সেকশনকে আলাদা করি
+  let bakiDiv = heads[0].closest('div');
+  let orderDiv = heads[1].closest('div');
+  if(!bakiDiv || !orderDiv) return;
+  bakiDiv.id = 'bakiSec';
+  orderDiv.id = 'orderSec';
+
+  // উপরে ২টা বাটন বানাই
+  let tabs = document.createElement('div');
+  tabs.style.cssText = 'display:flex;gap:10px;margin-bottom:15px;';
+  tabs.innerHTML = '<button id="tabBaki" style="flex:1;padding:12px;background:#FFD700;border:none;border-radius:10px;font-weight:bold;">আমার বাকি</button><button id="tabOrder" style="flex:1;padding:12px;background:#ddd;border:none;border-radius:10px;font-weight:bold;">অর্ডার করুন</button>';
+  panel.insertBefore(tabs, panel.firstChild);
+
+  function showTab(which){
+    if(which=='baki'){
+      bakiDiv.style.display='block';
+      orderDiv.style.display='none';
+      document.getElementById('tabBaki').style.background='#FFD700';
+      document.getElementById('tabOrder').style.background='#ddd';
+    } else {
+      bakiDiv.style.display='none';
+      orderDiv.style.display='block';
+      document.getElementById('tabBaki').style.background='#ddd';
+      document.getElementById('tabOrder').style.background='#FFD700';
+    }
+  }
+  document.getElementById('tabBaki').onclick = function(){ showTab('baki'); };
+  document.getElementById('tabOrder').onclick = function(){ showTab('order'); };
+  showTab('baki'); // শুরুতে বাকি দেখাবে
+});
+</script>
 </body></html>

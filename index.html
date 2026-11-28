@@ -108,43 +108,92 @@ document.getElementById('custBoxV2').style.display='none';
 }
 </script>
 <!-- তালা - END -->
-  <script>
-// কাস্টমারের ২টা ট্যাব
+ <script>
 window.addEventListener('load', function(){
-  let panel = document.getElementById('custPanel');
-  if(!panel) return;
-  let heads = panel.querySelectorAll('h3');
-  if(heads.length < 2) return;
-
-  // ২টা সেকশনকে আলাদা করি
-  let bakiDiv = heads[0].closest('div');
-  let orderDiv = heads[1].closest('div');
-  if(!bakiDiv || !orderDiv) return;
-  bakiDiv.id = 'bakiSec';
-  orderDiv.id = 'orderSec';
-
-  // উপরে ২টা বাটন বানাই
-  let tabs = document.createElement('div');
-  tabs.style.cssText = 'display:flex;gap:10px;margin-bottom:15px;';
-  tabs.innerHTML = '<button id="tabBaki" style="flex:1;padding:12px;background:#FFD700;border:none;border-radius:10px;font-weight:bold;">আমার বাকি</button><button id="tabOrder" style="flex:1;padding:12px;background:#ddd;border:none;border-radius:10px;font-weight:bold;">অর্ডার করুন</button>';
-  panel.insertBefore(tabs, panel.firstChild);
-
-  function showTab(which){
-    if(which=='baki'){
-      bakiDiv.style.display='block';
-      orderDiv.style.display='none';
-      document.getElementById('tabBaki').style.background='#FFD700';
-      document.getElementById('tabOrder').style.background='#ddd';
-    } else {
-      bakiDiv.style.display='none';
-      orderDiv.style.display='block';
-      document.getElementById('tabBaki').style.background='#ddd';
-      document.getElementById('tabOrder').style.background='#FFD700';
+  setTimeout(function(){
+    let allH3 = document.querySelectorAll('h3');
+    let bakiH3=null, orderH3=null;
+    allH3.forEach(function(h){
+      if(h.textContent.includes('বাকি')) bakiH3=h;
+      if(h.textContent.includes('অর্ডার করুন')) orderH3=h;
+    });
+    if(!bakiH3 || !orderH3) return;
+    let bakiBox=bakiH3.parentElement;
+    let orderBox=orderH3.parentElement;
+    let parent=bakiBox.parentElement;
+    let bakiSec=document.createElement('div');
+    let orderSec=document.createElement('div');
+    parent.insertBefore(bakiSec,bakiBox);
+    parent.insertBefore(orderSec,orderBox);
+    bakiSec.appendChild(bakiBox);
+    while(orderSec.previousSibling && orderSec.previousSibling!==bakiSec){
+      bakiSec.appendChild(orderSec.previousSibling);
     }
-  }
-  document.getElementById('tabBaki').onclick = function(){ showTab('baki'); };
-  document.getElementById('tabOrder').onclick = function(){ showTab('order'); };
-  showTab('baki'); // শুরুতে বাকি দেখাবে
+    orderSec.appendChild(orderBox);
+    while(orderSec.nextSibling){ orderSec.appendChild(orderSec.nextSibling); }
+
+    // নিচে অর্ডার নাও বাটন
+    let goOrderBtn=document.createElement('button');
+    goOrderBtn.textContent='অর্ডার নাও →';
+    goOrderBtn.style.cssText='width:100%;padding:15px;margin-top:15px;background:#FFD700;border:none;border-radius:12px;font-weight:bold;font-size:18px;';
+    bakiSec.appendChild(goOrderBtn);
+
+    // অর্ডার হিস্টোরি বক্স - বাকির নিচে
+    let histDiv=document.createElement('div');
+    histDiv.id='orderHistory';
+    histDiv.style.cssText='margin-top:20px;background:#fff;padding:15px;border-radius:12px;border:1px solid #eee;';
+    histDiv.innerHTML='<h3 style="margin:0 0 10px 0;">🧾 অর্ডার হিস্টোরি</h3><div id="histList" style="font-size:14px;">এখনো কোনো অর্ডার নেই।</div>';
+    bakiSec.appendChild(histDiv);
+
+    function getKey(){
+      let nameInput=document.querySelector('input[placeholder*="নাম"]');
+      let mobInput=document.querySelector('input[placeholder*="মোবাইল"]');
+      let n=nameInput?nameInput.value.trim():'';
+      let m=mobInput?mobInput.value.trim():'';
+      return 'orderHist_'+n+'_'+m;
+    }
+    function showHistory(){
+      let key=getKey();
+      let list=JSON.parse(localStorage.getItem(key)||'[]');
+      let box=document.getElementById('histList');
+      if(!list.length){ box.innerHTML='এখনো কোনো অর্ডার নেই।'; return; }
+      let html='';
+      list.slice().reverse().forEach(function(o){
+        html+='<div style="border-bottom:1px solid #eee;padding:8px 0;"><b>'+o.date+'</b><br>'+o.items+'<br><span style="color:green;">✅ WhatsApp এ পাঠানো হয়েছে</span></div>';
+      });
+      box.innerHTML=html;
+    }
+    function showPage(which){
+      if(which=='baki'){ bakiSec.style.display='block'; orderSec.style.display='none'; showHistory(); }
+      else { bakiSec.style.display='none'; orderSec.style.display='block'; }
+      window.scrollTo(0,0);
+    }
+    goOrderBtn.onclick=function(){ showPage('order'); };
+
+    // WhatsApp বাটনে চাপ দিলে হিস্টোরিতে সেভ হবে + বাকি পেজে ফিরে যাবে
+    let waBtns=document.querySelectorAll('button');
+    waBtns.forEach(function(b){
+      if(b.textContent.includes('WhatsApp')){
+        b.addEventListener('click', function(){
+          setTimeout(function(){
+            // অর্ডার লিস্ট থেকে আইটেম নিই
+            let itemsText='';
+            let listItems=document.querySelectorAll('li');
+            listItems.forEach(function(li){ itemsText+=li.textContent+' | '; });
+            if(!itemsText) itemsText='অর্ডার করা হয়েছে';
+            let now=new Date();
+            let dateStr=now.toLocaleDateString('bn-BD')+' - '+now.toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit'});
+            let key=getKey();
+            let old=JSON.parse(localStorage.getItem(key)||'[]');
+            old.push({date:dateStr, items:itemsText});
+            localStorage.setItem(key, JSON.stringify(old));
+            showPage('baki');
+          }, 800);
+        });
+      }
+    });
+    showPage('baki');
+  }, 500);
 });
 </script>
 </body></html>

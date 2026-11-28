@@ -1,79 +1,125 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>জুয়েল স্টোর - হিসাব</title>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>জুয়েল স্টোর - হিসাব খাতা</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f2f2;padding:10px}
-.header{background:#0f7a4a;color:white;padding:14px;border-radius:12px;text-align:center}
-.header h2{margin:0}.header p{margin:4px 0 0;font-size:13px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.card{background:white;padding:10px;border-radius:10px;text-align:center}
-.card b{font-size:18px;display:block}.card span{font-size:12px;color:#666}
-.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:10px;border:none;border-radius:8px;background:#ddd;font-weight:bold}
-.tabs button.active{background:#0f7a4a;color:white}
-.box{background:white;padding:12px;border-radius:10px;margin-top:10px}
-input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
-.btn{width:100%;padding:12px;border:none;border-radius:8px;background:#0f7a4a;color:white;font-weight:bold;margin-top:6px}
-.btn2{background:#25D366}.btn3{background:#ff9800}
-.item{border-bottom:1px solid #eee;padding:8px 0;display:flex;justify-content:space-between}
-.small{font-size:12px;color:#666}.red{color:red;font-weight:bold}.blue{color:#0f7a4a;font-weight:bold}
-</style>
-</head>
-<body>
-<div class="header"><h2>🛒 জুয়েল স্টোর</h2><p>পূর্ব মৌচাক, মৌচাক, কালিয়াকৈর, গাজীপুর<br>📞 01960579713</p></div>
-<div class="cards">
-<div class="card"><b id="totalStock">0৳</b><span>মোট কেনা দামে মাল আছে</span></div>
-<div class="card"><b id="totalSale">0৳</b><span>মোট বিক্রি</span></div>
-<div class="card"><b id="totalCash">0৳</b><span>নগদ বিক্রি</span></div>
-<div class="card"><b id="totalBaki">0৳</b><span>মোট বাকি</span></div>
-<div class="card"><b id="totalProfit">0৳</b><span>মোট লাভ</span></div>
-<div class="card"><b id="lowStock">0টি</b><span>শেষ / অর্ডার লাগবে</span></div>
+*{box-sizing:border-box}body{font-family:sans-serif;background:#eee;margin:0;padding:10px}
+.top{background:#0a7a42;color:#fff;padding:12px;border-radius:12px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.card{background:#fff;padding:12px;border-radius:12px;text-align:center}
+.card b{font-size:22px}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs button{flex:1;padding:12px;border:0;border-radius:10px;font-size:16px;background:#ddd}
+.tabs button.on{background:#0a7a42;color:#fff}
+.box{background:#fff;padding:14px;border-radius:12px}
+input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;color:#fff;font-size:17px;background:#0a7a42}
+.btnRed{background:#d92d20}.btnBlue{background:#2563eb}
+.item{border-top:1px solid #eee;padding:10px 0}
+.row{display:flex;gap:6px}.row button{flex:1;padding:9px;border:0;border-radius:8px;color:#fff}
+small{color:#666}
+.flex{display:flex;gap:8px}.flex>*{flex:1}
+</style></head><body>
+<div class="top"><b>🛒 জুয়েল স্টোর</b><br>📞 01960579713</div>
+<div class="grid">
+<div class="card"><b id="stockVal">0৳</b><br><small>মোট কেনা দামে মাল আছে</small></div>
+<div class="card"><b id="totalSale">0৳</b><br><small>মোট বিক্রি</small></div>
+<div class="card"><b id="cashSale">0৳</b><br><small>নগদ বিক্রি</small></div>
+<div class="card"><b id="totalBaki">0৳</b><br><small>মোট বাকি</small></div>
+<div class="card"><b id="totalProfit">0৳</b><br><small>মোট লাভ</small></div>
+<div class="card"><b id="lowStock">0টি</b><br><small>শেষ / অর্ডার লাগবে</small></div>
 </div>
 <div class="tabs">
-<button onclick="show('mal',this)" class="active">মাল</button>
-<button onclick="show('bikri',this)">বিক্রি</button>
-<button onclick="show('baki',this)">বাকি খাতা</button>
-<button onclick="show('order',this)">অর্ডার</button>
+<button id="t1" class="on" onclick="showTab('mal')">মাল</button>
+<button id="t2" onclick="showTab('bikri')">বিক্রি</button>
+<button id="t3" onclick="showTab('baki')">বাকি খাতা</button>
+<button id="t4" onclick="showTab('order')">অর্ডার</button>
 </div>
-<div id="mal" class="box"><h3>নতুন মাল যোগ করুন</h3>
+
+<div id="mal" class="box">
+<h3>নতুন মাল যোগ করুন</h3>
 <input id="pName" placeholder="মালের নাম - যেমন: চাল">
-<input id="pQty" type="number" placeholder="পরিমাণ (কেজি/পিস)">
-<input id="pBuy" type="number" placeholder="কেনা দাম (প্রতি পিস/কেজি)">
-<input id="pSell" type="number" placeholder="বিক্রি দাম (প্রতি পিস/কেজি)">
-<button class="btn" onclick="addProduct()">মাল যোগ করুন</button><div id="productList"></div></div>
-<div id="bikri" class="box" style="display:none"><h3>বিক্রি করুন</h3>
+<div class="flex">
+<input id="pQty" type="number" placeholder="পরিমাণ - যেমন: 50">
+<select id="pUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select>
+</div>
+<input id="pBuy" type="number" placeholder="কেনা দাম (প্রতি কেজি/পিস)">
+<input id="pSell" type="number" placeholder="বিক্রি দাম (প্রতি কেজি/পিস)">
+<button class="btn" onclick="addProduct()">মাল যোগ করুন</button>
+<div id="pList"></div>
+</div>
+
+<div id="bikri" class="box" style="display:none">
+<h3>বিক্রি করুন</h3>
 <select id="sProduct"></select>
-<input id="sQty" type="number" placeholder="কতটা বিক্রি">
-<input id="cName" placeholder="কাস্টমারের নাম">
-<input id="cPhone" placeholder="কাস্টমারের মোবাইল - 01XXXXXXXXX">
+<div class="flex">
+<input id="sQty" type="number" placeholder="কতটুকু? যেমন: 2">
+<select id="sUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select>
+</div>
+<input id="sName" placeholder="ক্রেতার নাম (বাকি হলে লাগবে)">
+<input id="sMobile" placeholder="মোবাইল (বাকি হলে লাগবে)">
 <select id="sType"><option value="cash">নগদ বিক্রি</option><option value="baki">বাকি বিক্রি</option></select>
-<button class="btn" onclick="doSale()">বিক্রি সম্পন্ন করুন</button><div id="saleList"></div></div>
-<div id="baki" class="box" style="display:none"><h3>বাকির খাতা - নতুন বাকি যোগ করুন</h3>
+<button class="btn" onclick="doSale()">বিক্রি করুন</button>
+<div id="saleList"></div>
+</div>
+
+<div id="baki" class="box" style="display:none">
+<h3>বাকি খাতা - হাতে লিখুন</h3>
 <input id="bName" placeholder="কার নামে বাকি - যেমন: রহিম">
-<input id="bPhone" placeholder="মোবাইল - 01XXXXXXXXX">
+<input id="bMobile" placeholder="মোবাইল - যেমন: 019...">
 <input id="bAmount" type="number" placeholder="কত টাকা বাকি - যেমন: 500">
-<input id="bItem" placeholder="কি নিলো - যেমন: চাল 2 কেজি">
-<button class="btn" style="background:#e91e63" onclick="addBakiManual()">বাকি যোগ করুন</button>
-<hr><h3>বাকির লিস্ট</h3><div id="bakiList"></div></div>
-<div id="order" class="box" style="display:none"><h3>যা যা অর্ডার করতে হবে</h3><div id="orderList"></div>
-<button class="btn btn3" onclick="sendOrderWhatsApp()">অর্ডার লিস্ট WhatsApp এ পাঠাও</button></div>
+<div class="flex">
+<input id="bItem" placeholder="কি নিলো - যেমন: চাল">
+<input id="bQty" type="number" placeholder="কতটুকু - 2">
+<select id="bUnit"><option value="কেজি">কেজি</option><option value="পিস">পিস</option><option value="লিটার">লিটার</option><option value="প্যাকেট">প্যাকেট</option><option value="বস্তা">বস্তা</option><option value="ডজন">ডজন</option></select>
+</div>
+<button class="btn btnRed" onclick="addBakiManual()">বাকি যোগ করুন</button>
+<div id="bakiList"></div>
+</div>
+
+<div id="order" class="box" style="display:none">
+<h3>অর্ডার লাগবে</h3>
+<div id="orderList"></div>
+</div>
+
 <script>
-let products=JSON.parse(localStorage.getItem('jewel_products')||'[]');
-let sales=JSON.parse(localStorage.getItem('jewel_sales')||'[]');
-let bakis=JSON.parse(localStorage.getItem('jewel_baki')||'[]');
-function save(){localStorage.setItem('jewel_products',JSON.stringify(products));localStorage.setItem('jewel_sales',JSON.stringify(sales));localStorage.setItem('jewel_baki',JSON.stringify(bakis));render();}
-function show(id,el){['mal','bikri','baki','order'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
-function addProduct(){let n=document.getElementById('pName').value,q=+document.getElementById('pQty').value,b=+document.getElementById('pBuy').value,s=+document.getElementById('pSell').value;if(!n||!q)return alert('নাম ও পরিমাণ দিন');products.push({name:n,qty:q,buy:b,sell:s});save();document.getElementById('pName').value='';document.getElementById('pQty').value='';document.getElementById('pBuy').value='';document.getElementById('pSell').value='';}
-function addBakiManual(){let n=document.getElementById('bName').value,ph=document.getElementById('bPhone').value,amt=+document.getElementById('bAmount').value,item=document.getElementById('bItem').value||'বাকি';if(!n||!amt)return alert('নাম ও টাকা দিন');bakis.push({name:n,phone:ph,total:amt,items:[item+' = '+amt+'৳']});save();document.getElementById('bName').value='';document.getElementById('bPhone').value='';document.getElementById('bAmount').value='';document.getElementById('bItem').value='';alert('বাকি যোগ হয়ে গেছে');}
-function doSale(){let idx=document.getElementById('sProduct').value,q=+document.getElementById('sQty').value;let cname=document.getElementById('cName').value||'কাস্টমার',cphone=document.getElementById('cPhone').value||'',type=document.getElementById('sType').value;if(idx===''||!q)return alert('মাল ও পরিমাণ দিন');let p=products[idx];if(p.qty<q)return alert('স্টকে এত মাল নাই!');p.qty-=q;let total=q*p.sell;let profit=q*(p.sell-p.buy);sales.push({name:p.name,qty:q,total,profit,type});if(type==='baki'){let ex=bakis.find(b=>b.phone===cphone&&cphone!=='');if(ex){ex.total+=total;ex.items.push(p.name+' '+q+'টা = '+total+'৳');}else bakis.push({name:cname,phone:cphone,total,items:[p.name+' '+q+'টা = '+total+'৳']});}save();alert('বিক্রি হয়ে গেছে: '+total+'৳');}
-function sendOrderWhatsApp(){let low=products.filter(p=>p.qty<=5);if(!low.length)return alert('অর্ডার করার মতো মাল নাই');let txt='জুয়েল স্টোর - অর্ডার লিস্ট:\n'+low.map(p=>p.name+' - আছে '+p.qty+'টা').join('\n');window.open('https://wa.me/8801960579713?text='+encodeURIComponent(txt),'_blank');}
-function render(){let stockVal=products.reduce((a,p)=>a+p.qty*p.buy,0);let saleTotal=sales.reduce((a,s)=>a+s.total,0);let cash=sales.filter(s=>s.type==='cash').reduce((a,s)=>a+s.total,0);let bakiTotal=bakis.reduce((a,b)=>a+b.total,0);let profit=sales.reduce((a,s)=>a+s.profit,0);let low=products.filter(p=>p.qty<=5).length;document.getElementById('totalStock').innerText=stockVal+'৳';document.getElementById('totalSale').innerText=saleTotal+'৳';document.getElementById('totalCash').innerText=cash+'৳';document.getElementById('totalBaki').innerText=bakiTotal+'৳';document.getElementById('totalProfit').innerText=profit+'৳';document.getElementById('lowStock').innerText=low+'টি';document.getElementById('productList').innerHTML=products.map((p,i)=>'<div class="item"><div><b>'+p.name+'</b><div class="small">আছে: '+p.qty+'টা | কেনা: '+p.buy+'৳/টা | বিক্রি: '+p.sell+'৳/টা<br><span class="blue">মোট কেনা দাম: '+(p.qty*p.buy)+'৳ | লাভ হবে: '+(p.qty*(p.sell-p.buy))+'৳</span> '+(p.qty<=5?'<span class="red">- শেষ! অর্ডার লাগবে</span>':'')+'</div></div></div>').join('')||'এখনো মাল যোগ করা হয় নাই';document.getElementById('sProduct').innerHTML=products.map((p,i)=>'<option value="'+i+'">'+p.name+' - স্টক '+p.qty+' - কেনা '+p.buy+'৳ - বিক্রি '+p.sell+'৳</option>').join('');document.getElementById('saleList').innerHTML=sales.slice(-10).reverse().map(s=>'<div class="item"><div>'+s.name+' - '+s.qty+'টা</div><b>'+s.total+'৳ ('+(s.type==='cash'?'নগদ':'বাকি')+')</b></div>').join('');document.getElementById('bakiList').innerHTML=bakis.map((b,i)=>'<div class="box" style="border:1px solid #eee"><b>'+b.name+'</b> - '+b.phone+'<br><span class="small">'+b.items.join('<br>')+'</span><br><b class="red">মোট বাকি: '+b.total+'৳</b><br><button class="btn btn2" onclick="sendBakiMsg('+i+')">WhatsApp এ পাঠাও</button> <button class="btn" style="background:#2196F3" onclick="sendSms('+i+')">SMS পাঠাও</button> <button class="btn" style="background:#4CAF50" onclick="paid('+i+')">টাকা পেয়েছি</button></div>').join('')||'কোনো বাকি নাই - উপরে নাম লিখে বাকি যোগ করুন';document.getElementById('orderList').innerHTML=products.filter(p=>p.qty<=5).map(p=>'<div class="item"><div>'+p.name+'</div><b class="red">আছে '+p.qty+'টা - অর্ডার করুন</b></div>').join('')||'সব মাল আছে, অর্ডার লাগবে না';}
-function sendBakiMsg(i){let b=bakis[i];if(!b.phone)return alert('মোবাইল নাম্বার দেওয়া নাই');let msg='আসসালামু আলাইকুম '+b.name+', জুয়েল স্টোরে আপনার মোট বাকি '+b.total+'৳। মাল: '+b.items.join(', ')+'। দয়া করে টাকাটা দিয়ে দিয়েন। - জুয়েল স্টোর, 01960579713';window.open('https://wa.me/88'+b.phone+'?text='+encodeURIComponent(msg),'_blank');}
-function sendSms(i){let b=bakis[i];let msg='জুয়েল স্টোর: '+b.name+', আপনার বাকি '+b.total+'৳।';if(b.phone)window.open('sms:'+b.phone+'?body='+encodeURIComponent(msg),'_blank');}
-function paid(i){let amt=prompt('কত টাকা দিলো?');if(!amt)return;bakis[i].total-=+amt;if(bakis[i].total<=0)bakis.splice(i,1);save();}
+let products=JSON.parse(localStorage.getItem('j_products')||'[]');
+let sales=JSON.parse(localStorage.getItem('j_sales')||'[]');
+let bakis=JSON.parse(localStorage.getItem('j_bakis')||'[]');
+function save(){localStorage.setItem('j_products',JSON.stringify(products));localStorage.setItem('j_sales',JSON.stringify(sales));localStorage.setItem('j_bakis',JSON.stringify(bakis));render();}
+function showTab(t){['mal','bikri','baki','order'].forEach(x=>document.getElementById(x).style.display=x==t?'block':'none');['t1','t2','t3','t4'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',['mal','bikri','baki','order'][i]==t));}
+function addProduct(){
+let n=pName.value.trim(),q=parseFloat(pQty.value),u=pUnit.value,b=parseFloat(pBuy.value),s=parseFloat(pSell.value);
+if(!n||!q||!b||!s)return alert('সব ঘর পূরণ করো');
+products.push({n,q,u,b,s});pName.value=pQty.value=pBuy.value=pSell.value='';save();}
+function doSale(){
+let idx=sProduct.value;if(idx==='')return alert('আগে মাল যোগ করো');
+let p=products[idx],q=parseFloat(sQty.value),u=sUnit.value;if(!q)return alert('কতটুকু লিখো');
+if(q>p.q)return alert('এত মাল নাই! আছে '+p.q+' '+p.u);
+let total=q*p.s, profit=q*(p.s-p.b);
+p.q-=q;
+sales.push({n:p.n,q,u,total,profit,type:sType.value,date:new Date().toLocaleDateString('bn-BD')});
+if(sType.value=='baki'){
+let nm=sName.value.trim()||'নাম নাই';
+bakis.push({name:nm,mobile:sMobile.value,item:p.n+' '+q+' '+u,amount:total,paid:0,date:new Date().toLocaleDateString('bn-BD')});
+}
+sQty.value=sName.value=sMobile.value='';save();alert('বিক্রি হয়ে গেছে! মোট '+total+'৳');}
+function addBakiManual(){
+let nm=bName.value.trim(),amt=parseFloat(bAmount.value);
+if(!nm||!amt)return alert('নাম আর টাকা লিখো');
+let item=bItem.value? bItem.value+' '+(bQty.value||'')+' '+(bQty.value?bUnit.value:'') : 'হাতে বাকি';
+bakis.push({name:nm,mobile:bMobile.value,item:item,amount:amt,paid:0,date:new Date().toLocaleDateString('bn-BD')});
+bName.value=bMobile.value=bAmount.value=bItem.value=bQty.value='';save();}
+function payBaki(i){let a=prompt('কত টাকা পেয়েছো?');if(!a)return;bakis[i].paid+=parseFloat(a);if(bakis[i].paid>=bakis[i].amount)bakis.splice(i,1);save();}
+function delBaki(i){if(confirm('মুছে দিবো?')){bakis.splice(i,1);save();}}
+function sendWA(i){let b=bakis[i];let msg=`আসসালামু আলাইকুম ${b.name}, জুয়েল স্টোর থেকে বলছি। আপনি ${b.item} নিয়েছিলেন। আপনার বাকি ${b.amount-b.paid}৳। দয়া করে পরিশোধ করবেন।`;window.open('https://wa.me/88'+b.mobile+'?text='+encodeURIComponent(msg));}
+function render(){
+let stock=0,profit=0,cash=0,totalS=0;products.forEach(p=>stock+=p.q*p.b);sales.forEach(s=>{totalS+=s.total;profit+=s.profit;if(s.type=='cash')cash+=s.total;});
+let bakiTotal=bakis.reduce((a,b)=>a+(b.amount-b.paid),0);
+stockVal.innerText=stock+'৳';totalSale.innerText=totalS+'৳';cashSale.innerText=cash+'৳';totalBaki.innerText=bakiTotal+'৳';totalProfit.innerText=profit+'৳';lowStock.innerText=products.filter(p=>p.q<=5).length+'টি';
+pList.innerHTML=products.map((p,i)=>`<div class="item"><b>${p.n}</b><br><small>আছে: ${p.q} ${p.u} | কেনা: ${p.b}৳/${p.u} | বিক্রি: ${p.s}৳/${p.u}</small><br><small>মোট কেনা দাম: ${p.q*p.b}৳ | লাভ হবে: ${p.q*(p.s-p.b)}৳</small></div>`).join('')||'কোনো মাল নাই';
+sProduct.innerHTML=products.map((p,i)=>`<option value="${i}">${p.n} - ${p.q} ${p.u} আছে - ${p.s}৳/${p.u}</option>`).join('');
+saleList.innerHTML=sales.slice().reverse().map(s=>`<div class="item">${s.n} - ${s.q} ${s.u} = ${s.total}৳ (${s.type=='cash'?'নগদ':'বাকি'}) - ${s.date}</div>`).join('');
+bakiList.innerHTML=bakis.map((b,i)=>`<div class="item"><b>${b.name}</b> - ${b.mobile}<br>${b.item} - বাকি: ${b.amount-b.paid}৳ (মোট ${b.amount}৳, দিয়েছে ${b.paid}৳) - ${b.date}<div class="row" style="margin-top:6px"><button style="background:#25D366" onclick="sendWA(${i})">WhatsApp</button><button style="background:#2563eb" onclick="payBaki(${i})">টাকা পেয়েছি</button><button style="background:#d92d20" onclick="delBaki(${i})">মুছুন</button></div></div>`).join('')||'কোনো বাকি নাই';
+orderList.innerHTML=products.filter(p=>p.q<=5).map(p=>`<div class="item"><b>${p.n}</b> - মাত্র ${p.q} ${p.u} আছে! অর্ডার দাও।</div>`).join('')||'সব মাল যথেষ্ট আছে';
+}
 render();
-</script>
-</body>
-</html>
+</script></body></html>

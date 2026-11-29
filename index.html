@@ -273,9 +273,9 @@ async function getBaki(){
 }
 </script>
 <script>
-let searchInp=document.querySelector('input[placeholder*="লিখুন - চাল"]');
-if(searchInp){
-  let box=searchInp.parentElement;
+let s=document.querySelector('input[placeholder*="লিখুন - চাল"]');
+if(s){
+  let box=s.parentElement;
   while(box && !box.textContent.includes('WhatsApp')) box=box.parentElement;
   if(box){
     let kids=[...box.children];
@@ -283,10 +283,14 @@ if(searchInp){
     btn.textContent='🛒 অর্ডার করুন';
     btn.style.cssText='width:100%;padding:12px;background:#00a884;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin:10px 0;cursor:pointer';
     box.insertBefore(btn, kids[0]);
-    kids.forEach(c=>{ if(!c.textContent.includes('অর্ডার করুন') || c.textContent.length>30) c.style.display='none'; });
+    kids.forEach(c=>{ c.style.display='none'; });
     let open=false;
-    btn.onclick=()=>{ open=!open; kids.forEach(c=>{ if(!c.textContent.includes('অর্ডার করুন') || c.textContent.length>30) c.style.display=open?'':'none'; }); btn.textContent=open?'❌ বন্ধ করুন':'🛒 অর্ডার করুন'; };
+    btn.onclick=()=>{ open=!open; kids.forEach(c=>{ c.style.display=open?'':'none'; }); btn.textContent=open?'❌ বন্ধ করুন':'🛒 অর্ডার করুন'; };
   }
 }
+setInterval(()=>{
+  let w=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('WhatsApp'));
+  if(w){ w.disabled=false; w.removeAttribute('disabled'); w.style.opacity='1'; w.style.pointerEvents='auto'; }
+},500);
 </script>
 </body></html>

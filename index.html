@@ -68,7 +68,32 @@ let custOrderV2=[];
 function openCustV2(){document.getElementById('custBoxV2').style.display='block';document.getElementById('custDatalist').innerHTML=ALL_CUST_PRODUCTS.map(x=>'<option value="'+x+'">').join('')}
 function addCustItemV2(){let n=document.getElementById('custSearchV2').value.trim();let q=document.getElementById('custQty').value||1;let u=document.getElementById('custUnit').value;if(!n)return alert('আগে মালের নাম লিখুন');custOrderV2.push({n,q,u});renderCustV2();document.getElementById('custSearchV2').value='';document.getElementById('custQty').value=1}
 function renderCustV2(){let h='';custOrderV2.forEach((it,i)=>{h+='<div style="display:flex;justify-content:space-between;background:#f8fafc;padding:10px;border-radius:8px;margin:5px 0"><span><b>'+(i+1)+'. '+it.n+'</b> - '+it.q+' '+it.u+'</span><button onclick="custOrderV2.splice('+i+',1);renderCustV2()" style="background:red;color:#fff;border:0;padding:5px 10px;border-radius:6px">x</button></div>'});document.getElementById('custOrderListV2').innerHTML=h||'<small>এখনো কিছু যোগ হয় নাই।</small>'}
-function showMyDue(){let n=(document.getElementById('myName').value||'').trim().toLowerCase();if(!n)return alert('নাম লিখুন');let dues=[];try{let a=JSON.parse(localStorage.getItem('jewel_customers')||'[]');let b=JSON.parse(localStorage.getItem('customers')||'[]');let c=JSON.parse(localStorage.getItem('j_baki')||'[]');dues=[...a,...b,...c];}catch(e){}let f=dues.find(d=>(d.name||d.n||'').toLowerCase()===n);if(!f){document.getElementById('myDueBox').innerHTML='✅ '+document.getElementById('myName').value+' - আপনার কোনো বাকি নাই।';return}let t=+(f.due||f.baki||f.amount||0);let p=+(f.paid||f.joma||0);document.getElementById('myDueBox').innerHTML='👤 '+f.name+'<br>💰 মোট বাকি ছিল: '+t+' টাকা<br>✅ জমা দিছেন: '+p+' টাকা<br>🔴 এখন বাকি: '+(t-p)+' টাকা'}
+function showMyDue(){
+  let n=(document.getElementById('myName').value||'').trim().toLowerCase();
+  if(!n) return alert('নাম লিখুন');
+  let dues=[];
+  try{
+    let a=JSON.parse(localStorage.getItem('jewel_customers')||'[]');
+    let b=JSON.parse(localStorage.getItem('customers')||'[]');
+    let c=JSON.parse(localStorage.getItem('j_baki')||'[]');
+    dues=[...a,...b,...c];
+  }catch(e){}
+  let list=dues.filter(d=>((d.name||d.n||'').toLowerCase())==n);
+  if(list.length==0){
+    document.getElementById('myDueBox').innerHTML='✅ '+document.getElementById('myName').value+' - আপনার কোনো বাকি নাই';
+    return;
+  }
+  let html='<b>'+document.getElementById('myName').value+' - আপনার বাকির লিস্ট</b><hr>';
+  let total=0, paid=0;
+  list.forEach(f=>{
+    let t=+(f.due||f.baki||f.amount||0);
+    let p=+(f.paid||f.joma||0);
+    total+=t; paid+=p;
+    html+='<div style="border-bottom:1px solid #ddd;padding:6px 0">🛍️ '+(f.items||f.item||'মাল')+'<br>💰 মোট: '+t+' | জমা: '+p+' | বাকি: '+(t-p)+'</div>';
+  });
+  html+='<div style="margin-top:10px">মোট: '+total+' | জমা: '+paid+' | <b style="color:red">বাকি: '+(total-paid)+'</b></div>';
+  document.getElementById('myDueBox').innerHTML=html;
+}
 function sendCustV2(){let n=document.getElementById('custNameV2').value;let m=document.getElementById('custMobileV2').value;let items=(typeof custOrderV2!=='undefined'&&custOrderV2.length?custOrderV2.map(x=>x.n+' '+x.q+' '+x.u).join(', '):'অর্ডার করা হয়েছে');let t=new Date().toLocaleString('bn-BD');try{let h=JSON.parse(localStorage.getItem('orderHistory')||'[]');h.unshift({date:t,items:items,name:n});localStorage.setItem('orderHistory',JSON.stringify(h));}catch(e){}let msg='নতুন অর্ডার%0Aনাম: '+n+'%0Aমোবাইল: '+m+'%0Aআইটেম: '+items;window.open('https://wa.me/85512455181?text='+encodeURIComponent(msg));alert('WhatsApp খুলছে...');}function openCustV2(){document.getElementById('custBoxV2').style.display='block';}
   function enterCustomer(){document.getElementById('lockScreen').style.display='none';document.getElementById('custBtn').style.display='block';openCustV2();}
 function sendCustV2(){let n=document.getElementById('custNameV2').value;let m=document.getElementById('custMobileV2').value;try{localStorage.setItem('custName',n);localStorage.setItem('custMobile',m);}catch(e){}let items=(typeof custOrderV2!=='undefined'&&custOrderV2.length?custOrderV2.map(x=>x.n+' '+x.q+' '+x.u).join(', '):'অর্ডার করা হয়েছে');let t=new Date().toLocaleString('bn-BD');try{let h=JSON.parse(localStorage.getItem('orderHistory')||'[]');h.unshift({date:t,items:items,name:n});localStorage.setItem('orderHistory',JSON.stringify(h));}catch(e){}let msg='নতুন অর্ডার%0Aনাম: '+n+'%0Aমোবাইল: '+m+'%0Aআইটেম: '+items;window.open('https://wa.me/85512455181?text='+encodeURIComponent(msg));alert('WhatsApp খুলছে...');showHistoryV2();}

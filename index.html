@@ -93,6 +93,7 @@ function showMyDue(){
     let p=+(f.paid||f.joma||0);
     total+=t; paid+=p;
     html+='<div style="border-bottom:1px solid #ddd;padding:6px 0">🛍️ '+(f.items||f.item||'মাল')+'<br>💰 মোট: '+t+' | জমা: '+p+' | বাকি: '+(t-p)+'</div>';
+    html+='<div style="font-size:13px;color:#666">📅 '+(f.date||f.time||f.createdAt||f.timestamp||'তারিখ নাই')+'</div>';
   });
   html+='<div style="margin-top:10px">মোট: '+total+' | জমা: '+paid+' | <b style="color:red">বাকি: '+(total-paid)+'</b></div>';
   document.getElementById('myDueBox').innerHTML=html;

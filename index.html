@@ -210,6 +210,14 @@ if(nameInp && mobInp){
 });
    function sendCustV2(){let n=(document.getElementById('custNameV2')||document.querySelector('input[placeholder*="নাম"]')||{}).value||'';let m=(document.getElementById('custMobileV2')||document.querySelector('input[placeholder*="মোবাইল"]')||{}).value||'';if(!n){alert('আগে নাম লিখো');return;}try{localStorage.setItem('custName',n);localStorage.setItem('custMobile',m);localStorage.setItem('savedName',n);localStorage.setItem('savedMob',m);}catch(e){}let items=(typeof custOrderV2!=='undefined'&&custOrderV2.length?custOrderV2.map(x=>x.n+' '+x.q+' '+x.u).join(', '):'অর্ডার করা হয়েছে');let t=new Date().toLocaleString('bn-BD');try{let h=JSON.parse(localStorage.getItem('orderHistory')||'[]');h.unshift({date:t,items:items,name:n});localStorage.setItem('orderHistory',JSON.stringify(h));}catch(e){}let msg='নতুন অর্ডার\nনাম: '+n+'\nমোবাইল: '+m+'\nআইটেম: '+items;window.open('https://wa.me/8801960579713?text='+encodeURIComponent(msg),'_blank');if(typeof showHistoryV2!=='function'||true){try{showHistoryV2();}catch(e){}}}
    window.addEventListener('load',function(){try{let n=localStorage.getItem('savedName')||localStorage.getItem('custName')||'';let m=localStorage.getItem('savedMob')||localStorage.getItem('custMobile')||'';let ni=document.querySelector('input[placeholder*="নাম"]');let mi=document.querySelector('input[placeholder*="মোবাইল"]');if(ni&&n)ni.value=n;if(mi&&m)mi.value=m;let ci=document.getElementById('custNameV2');let cm=document.getElementById('custMobileV2');if(ci&&n)ci.value=n;if(cm&&m)cm.value=m;}catch(e){}});
-   document.addEventListener('click',function(){try{document.querySelectorAll('input').forEach(function(inp){let p=(inp.placeholder||'');if(p.includes('নাম')&&inp.value){localStorage.setItem('savedName',inp.value);localStorage.setItem('custName',inp.value);}if(p.includes('মোবাইল')&&inp.value){localStorage.setItem('savedMob',inp.value);localStorage.setItem('custMobile',inp.value);}});}catch(e){}},true);window.addEventListener('load',function(){setTimeout(function(){try{let n=localStorage.getItem('savedName')||'';let m=localStorage.getItem('savedMob')||'';document.querySelectorAll('input').forEach(function(inp){let p=(inp.placeholder||'');if(p.includes('নাম')&&n)inp.value=n;if(p.includes('মোবাইল')&&m)inp.value=m;});}catch(e){}},500);});
+// --- Sheet Link ---
+const API_URL = "https://script.google.com/macros/s/AKfycbxygxysU49bIftSNfxkkmMZOLWCYlU7K7Pxvk5sRnODJQz0NmM3iIdY8dN7aNl2Xc-2/exec";
+async function getBakiFromSheet(mobile){
+  try{
+    let res = await fetch(API_URL + "?mobile=" + mobile);
+    let data = await res.json();
+    return data;
+  }catch(e){ return null; }
+}
 </script>
 </body></html>

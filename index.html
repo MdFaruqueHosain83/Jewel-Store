@@ -273,19 +273,23 @@ async function getBaki(){
 }
 </script>
 <script>
-let opts=[];
-document.querySelectorAll('input,button,select,label').forEach(e=>{
-  let t=(e.placeholder||'')+' '+(e.textContent||'');
-  if(t.includes('লিখুন - চাল')||t.includes('মাল খুঁজুন')||t.includes('লিস্টে যোগ')||t.includes('WhatsApp')||e.placeholder=='ff'||e.placeholder=='01XXXXXXXXX') opts.push(e);
-});
-if(opts.length){
-  let btn=document.createElement('button');
-  btn.textContent='🛒 অর্ডার করুন';
-  btn.style.cssText='width:100%;padding:12px;background:#00a884;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin:10px 0;cursor:pointer';
-  opts[0].parentNode.insertBefore(btn, opts[0]);
-  opts.forEach(e=>e.style.display='none');
-  let open=false;
-  btn.onclick=()=>{ open=!open; opts.forEach(e=>e.style.display=open?'':'none'); btn.textContent=open?'❌ বন্ধ করুন':'🛒 অর্ডার করুন'; };
+let searchInp=document.querySelector('input[placeholder*="লিখুন - চাল"]');
+if(searchInp){
+  let box=searchInp.parentElement;
+  while(box && !box.textContent.includes('WhatsApp')) box=box.parentElement;
+  if(box){
+    let head=[...box.querySelectorAll('h3,h2,h4,div')].find(e=>e.textContent.includes('অর্ডার করুন') && e.textContent.length<30);
+    let btn=document.createElement('button');
+    btn.textContent='🛒 অর্ডার করুন';
+    btn.style.cssText='width:100%;padding:12px;background:#00a884;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin:10px 0;cursor:pointer';
+    let wrap=document.createElement('div');
+    [...box.children].forEach(c=>{ if(c!==head && c!==btn) wrap.appendChild(c); });
+    box.appendChild(wrap);
+    box.insertBefore(btn, wrap);
+    if(head) head.style.display='none';
+    wrap.style.display='none';
+    btn.onclick=()=>{ let o=wrap.style.display=='none'; wrap.style.display=o?'block':'none'; btn.textContent=o?'❌ বন্ধ করুন':'🛒 অর্ডার করুন'; };
+  }
 }
 </script>
 </body></html>

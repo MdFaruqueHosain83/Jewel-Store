@@ -272,26 +272,20 @@ async function getBaki(){
   document.getElementById('custHistory').innerHTML = html;
 }
 </script>
-  <script>
-let oH=[...document.querySelectorAll('h3,h2,h4')].find(e=>e.textContent.trim().startsWith('🛒 অর্ডার করুন')||e.textContent.trim()=='অর্ডার করুন');
-let hH=[...document.querySelectorAll('h3,h2,h4')].find(e=>e.textContent.includes('অর্ডার হিস্টোরি')||e.textContent.includes('অর্ডার হিস্টরি')||e.textContent.includes('Order History'));
-if(oH && hH){
-  let wrap=document.createElement('div');
-  let n=oH.nextSibling;
-  // অর্ডার করুন লেখা থেকে হিস্টোরি পর্যন্ত সব অপশন wrap এর ভিতরে নাও
-  while(n && n!==hH){
-    let nxt=n.nextSibling;
-    wrap.appendChild(n);
-    n=nxt;
-  }
-  hH.parentNode.insertBefore(wrap, hH);
-  wrap.style.display='none';
+<script>
+let opts=[];
+document.querySelectorAll('input,button,select,label').forEach(e=>{
+  let t=(e.placeholder||'')+' '+(e.textContent||'');
+  if(t.includes('লিখুন - চাল')||t.includes('মাল খুঁজুন')||t.includes('লিস্টে যোগ')||t.includes('WhatsApp')||e.placeholder=='ff'||e.placeholder=='01XXXXXXXXX') opts.push(e);
+});
+if(opts.length){
   let btn=document.createElement('button');
   btn.textContent='🛒 অর্ডার করুন';
   btn.style.cssText='width:100%;padding:12px;background:#00a884;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin:10px 0;cursor:pointer';
-  oH.parentNode.insertBefore(btn, wrap);
-  oH.style.display='none';
-  btn.onclick=()=>{ let open=wrap.style.display=='none'; wrap.style.display=open?'block':'none'; btn.textContent=open?'❌ বন্ধ করুন':'🛒 অর্ডার করুন'; };
+  opts[0].parentNode.insertBefore(btn, opts[0]);
+  opts.forEach(e=>e.style.display='none');
+  let open=false;
+  btn.onclick=()=>{ open=!open; opts.forEach(e=>e.style.display=open?'':'none'); btn.textContent=open?'❌ বন্ধ করুন':'🛒 অর্ডার করুন'; };
 }
 </script>
 </body></html>

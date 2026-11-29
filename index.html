@@ -272,4 +272,16 @@ async function getBaki(){
   document.getElementById('custHistory').innerHTML = html;
 }
 </script>
+  <script>
+let ordHead = [...document.querySelectorAll('h3,h2,div')].find(e=>e.textContent.includes('অর্ডার করুন'));
+if(ordHead){
+  let box = ordHead.parentElement;
+  let btn = document.createElement('button');
+  btn.textContent = '🛒 অর্ডার করুন';
+  btn.style.cssText = 'width:100%;padding:12px;background:#00a884;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin:10px 0;cursor:pointer';
+  box.parentNode.insertBefore(btn, box);
+  box.style.display = 'none';
+  btn.onclick = ()=>{ box.style.display = box.style.display=='none' ? 'block' : 'none'; btn.textContent = box.style.display=='none' ? '🛒 অর্ডার করুন' : '❌ বন্ধ করুন'; };
+}
+</script>
 </body></html>

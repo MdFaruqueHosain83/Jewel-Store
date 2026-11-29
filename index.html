@@ -219,18 +219,28 @@ async function getBakiFromSheet(mobile){
     return data;
   }catch(e){ return null; }
 }
-   // মোবাইল লিখলেই Sheet থেকে বাকি দেখাবে
+// মোবাইল লিখলেই Sheet থেকে বাকি দেখাবে
 if(typeof mobInp !== 'undefined' && mobInp){
-  mobInp.addEventListener('change', async function(){
-    let m = mobInp.value.trim();
-    if(m.length < 10) return;
-    let d = await getBakiFromSheet(m);
-    if(d && d.found){
-      alert(d.name + " এর বাকি: " + d.totalBaki + " টাকা\nমোট জমা: " + d.totalPaid);
-    } else {
-      alert("এই নম্বরে Sheet এ কোনো বাকি পাওয়া যায় নাই");
-    }
+  mobInp.addEventListener('change', function(){ getBaki(); });
+}
+
+async function getBaki(){
+  let m = document.getElementById('custMobileV2').value.trim();
+  if(!m) return;
+  document.getElementById('custHistory').innerHTML = "খুঁজতেছি...";
+  let r = await fetch(API_URL + "?mobile=" + m);
+  let d = await r.json();
+  if(!d.list || d.list.length==0){
+    document.getElementById('custHistory').innerHTML = "এই নম্বরে কোনো বাকি নাই";
+    return;
+  }
+  let html = <b>${d.name || ''} - ${m}</b><hr>;
+  d.list.forEach(x=>{
+    let dt = x.date ? String(x.date).slice(0,10) : "";
+    html += <div style="border-bottom:1px solid #ddd;padding:6px 0">📅 ${dt} <br> 🛍️ ${x.item} <br> 💰 মোট: ${x.amount} টাকা | জমা: ${x.joma} টাকা</div>;
   });
+  html += <div style="margin-top:10px"><b>মোট বাকি: ${d.totalBaki} টাকা</b><br><b>মোট জমা: ${d.totalJoma} টাকা</b><br><b style="color:red">অবশিষ্ট বাকি: ${d.left} টাকা</b></div>;
+  document.getElementById('custHistory').innerHTML = html;
 }
 </script>
 </body></html>

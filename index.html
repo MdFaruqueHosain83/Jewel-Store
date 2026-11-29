@@ -293,35 +293,5 @@ setInterval(()=>{
   if(w){ w.disabled=false; w.removeAttribute('disabled'); w.style.opacity='1'; w.style.pointerEvents='auto'; }
 },500);
 </script>
-<script>
-setInterval(()=>{
-  let w=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('WhatsApp'));
-  if(w && !w.dataset.fixed){
-    w.dataset.fixed='1';
-    let newBtn=w.cloneNode(true);
-    newBtn.disabled=false;
-    newBtn.style.opacity='1';
-    w.replaceWith(newBtn);
-    newBtn.onclick=(e)=>{
-      e.preventDefault();
-      let name=document.querySelector('input[placeholder*="নাম"]')?.value || 'FF';
-      let phone=document.querySelector('input[placeholder*="মোবাইল"]')?.value || '';
-      let msg=নাম: ${name}\nমোবাইল: ${phone}\n\nঅর্ডার দিতে চাই;
-      window.open(https://wa.me/8801960579713?text=${encodeURIComponent(msg)},'_blank');
-    };
-  }
-},500);
-</script>
-  <script>
-let b=document.createElement('button');
-b.textContent='✅ WhatsApp এ পাঠান';
-b.style.cssText='position:fixed;bottom:20px;right:20px;z-index:99999;padding:14px 20px;background:#25D366;color:#fff;border:none;border-radius:50px;font-size:16px;font-weight:bold;cursor:pointer';
-b.onclick=()=>{
-  let name=document.querySelector('input[placeholder*="নাম"]')?.value || 'FF';
-  let phone=document.querySelector('input[placeholder*="মোবাইল"]')?.value || '';
-  let msg='নাম: '+name+'\nমোবাইল: '+phone+'\n\nঅর্ডার দিতে চাই';
-  window.open('https://wa.me/8801960579713?text='+encodeURIComponent(msg),'_blank');
-};
-document.body.appendChild(b);
-</script>
+<a href="https://wa.me/8801960579713?text=%E0%A6%A8%E0%A6%BE%E0%A6%AE%3A%20FF%0A%E0%A6%AE%E0%A7%8B%E0%A6%AC%E0%A6%BE%E0%A6%87%E0%A6%B2%3A%20%0A%0A%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%A6%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87" target="_blank" style="position:fixed;bottom:20px;right:20px;z-index:99999;padding:14px 20px;background:#25D366;color:#fff;border-radius:50px;font-size:16px;font-weight:bold;text-decoration:none;">✅ WhatsApp এ পাঠান</a>
 </body></html>

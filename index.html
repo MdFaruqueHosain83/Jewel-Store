@@ -71,12 +71,15 @@ function renderCustV2(){let h='';custOrderV2.forEach((it,i)=>{h+='<div style="di
 function showMyDue(){
   let n=(document.getElementById('myName').value||'').trim().toLowerCase();
   if(!n) return alert('নাম লিখুন');
-  let dues=[];
+ let dues=[];
   try{
-    let a=JSON.parse(localStorage.getItem('jewel_customers')||'[]');
-    let b=JSON.parse(localStorage.getItem('customers')||'[]');
-    let c=JSON.parse(localStorage.getItem('j_baki')||'[]');
-    dues=[...a,...b,...c];
+    for(let k=0;k<localStorage.length;k++){
+      let key=localStorage.key(k);
+      try{
+        let v=JSON.parse(localStorage.getItem(key)||'[]');
+        if(Array.isArray(v)) dues=[...dues,...v];
+      }catch(e){}
+    }
   }catch(e){}
   let list=dues.filter(d=>((d.name||d.n||'').toLowerCase())==n);
   if(list.length==0){

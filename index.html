@@ -293,4 +293,28 @@ setInterval(()=>{
   if(w){ w.disabled=false; w.removeAttribute('disabled'); w.style.opacity='1'; w.style.pointerEvents='auto'; }
 },500);
 </script>
+  <script>
+setInterval(()=>{
+  let w=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('WhatsApp'));
+  if(w && !w.dataset.fixed){
+    w.dataset.fixed='1';
+    let newBtn=w.cloneNode(true);
+    newBtn.disabled=false;
+    newBtn.style.opacity='1';
+    w.replaceWith(newBtn);
+    newBtn.onclick=(e)=>{
+      e.preventDefault();
+      let html=document.documentElement.innerHTML;
+      let m=html.match(/wa\.me\/(\d+)|api\.whatsapp\.com\/send\?phone=(\d+)|8801\d{9}/);
+      let num=m ? (m[1]||m[2]||m[0].replace(/\D/g,'')) : '';
+      let name=document.querySelector('input[placeholder*="নাম"]')?.value || 'FF';
+      let phone=document.querySelector('input[placeholder*="মোবাইল"]')?.value || '';
+      let items=[...document.querySelectorAll('li')].map(li=>li.textContent).join('\n');
+      let msg=নাম: ${name}\nমোবাইল: ${phone}\n\n${items};
+      if(num) window.open(https://wa.me/${num}?text=${encodeURIComponent(msg)},'_blank');
+      else alert('দোকানদারের নাম্বার পাওয়া যায় নাই, wa.me লাইনটা পাঠাও');
+    };
+  }
+},500);
+</script>
 </body></html>

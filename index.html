@@ -293,7 +293,6 @@ setInterval(()=>{
   if(w){ w.disabled=false; w.removeAttribute('disabled'); w.style.opacity='1'; w.style.pointerEvents='auto'; }
 },500);
   function sendCustV2(){let n=document.getElementById('custNameV2').value||'';let p=document.getElementById('custPhoneV2').value||'';let m='নতুন অর্ডার\nনাম: '+n+'\nমোবাইল: '+p+'\n';custOrderV2.forEach(function(it){m+=it.n+' - '+it.q+' '+it.u+'\n';});window.location.href='https://wa.me/8801960579713?text='+encodeURIComponent(m);}
-  document.addEventListener('click',function(e){if(e.target&&e.target.textContent.includes('বন্ধ করুন')){document.getElementById('custBoxV2').style.display='none';document.body.style.overflow='auto';window.scrollTo(0,0);}});
 </script>
 <a href="https://wa.me/8801960579713" target="_blank" style="position:fixed;bottom:20px;right:20px;z-index:99999;background:#25D366;color:white;padding:14px 20px;border-radius:50px;font-weight:bold;text-decoration:none;">WhatsApp</a>
 </body></html>
